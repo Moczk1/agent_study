@@ -4,13 +4,17 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent))
 
-from agents.agent_1 import CodeAgent
+# from agents.code_agent import CodeAgent
+from agents.file_agent import FileAgent
+
+
 from memory.model import build_reme
 from tools.mcp_sse import SSEMCPToolClient
 
 
 EXIT_COMMANDS = {"exit", "quit", "q", "退出"}
-MCP_SSE_URLS = ["http://122.51.4.130:8101/sse"]
+MCP_SSE_URLS = [""]
+# MCP_SSE_URLS = ["http://122.51.4.130:8101/sse"]
 
 
 def get_initial_user_input() -> str:
@@ -38,7 +42,7 @@ async def async_main():
         except Exception as exc:
             print(f"注册 MCP 服务失败: {mcp_url}，原因: {exc}")
 
-    agent = CodeAgent(reme=reme, extra_tools=mcp_tools)
+    agent = FileAgent(reme=reme, extra_tools=mcp_tools)
     pending_input = get_initial_user_input()
 
     try:
